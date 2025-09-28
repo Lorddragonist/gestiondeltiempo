@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "text": "Dedico demasiado tiempo a llamadas, chats o redes sociales, lo que interrumpe mi concentración."
+    },
+    {
+      "id": 2,
+      "text": "Participo en reuniones que suelen extenderse más de lo necesario y retrasan mis tareas."
+    },
+    {
+      "id": 3,
+      "text": "Tiendo a postergar tareas grandes o incómodas, lo que me genera más estrés después."
+    },
+    {
+      "id": 4,
+      "text": "Me ocupo de demasiados asuntos al mismo tiempo y me cuesta priorizar lo realmente importante."
+    },
+    {
+      "id": 5,
+      "text": "Me cuesta decir \"no\" y termino aceptando más compromisos de los que puedo cumplir."
+    },
+    {
+      "id": 6,
+      "text": "Delego poco y suelo ocuparme personalmente de tareas que podrían realizar otras personas."
+    },
+    {
+      "id": 7,
+      "text": "Me falta constancia y disciplina para seguir lo que me propongo."
+    },
+    {
+      "id": 8,
+      "text": "A veces no tengo metas claras y eso afecta mi motivación diaria."
+    },
+    {
+      "id": 9,
+      "text": "Abro muchos archivos, pestañas o documentos a la vez y termino avanzando poco en cada uno."
+    },
+    {
+      "id": 10,
+      "text": "Me distraigo con facilidad y cambio de tarea sin concluir lo que empecé."
+    }
+  ]
+}

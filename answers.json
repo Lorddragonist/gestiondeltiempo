@@ -1,0 +1,20 @@
+{
+  "answer_options": [
+    {
+      "value": 0,
+      "label": "Casi nunca"
+    },
+    {
+      "value": 1,
+      "label": "Ocasionalmente"
+    },
+    {
+      "value": 2,
+      "label": "Frecuentemente"
+    },
+    {
+      "value": 3,
+      "label": "Casi siempre"
+    }
+  ]
+}

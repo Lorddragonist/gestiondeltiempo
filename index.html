@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Gestión del Tiempo - Estilo 80's</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-pink: #ff00ff;
+            --neon-green: #00ff00;
+            --neon-yellow: #ffff00;
+            --dark-bg: #0a0a0a;
+            --purple-bg: #1a0033;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, var(--dark-bg), var(--purple-bg));
+            font-family: 'Orbitron', monospace;
+            color: var(--neon-cyan);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .neon-glow {
+            text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 30px var(--neon-pink);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .quiz-container {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 0 30px var(--neon-cyan);
+        }
+
+        .question-card {
+            background: rgba(26, 0, 51, 0.9);
+            border: 1px solid var(--neon-green);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--neon-yellow);
+        }
+
+        .answer-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .answer-btn {
+            background: linear-gradient(45deg, var(--dark-bg), var(--purple-bg));
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+        }
+
+        .answer-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transform: translateY(-2px);
+        }
+
+        .answer-btn.selected {
+            background: var(--neon-pink);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+            border: none;
+            color: var(--dark-bg);
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', monospace;
+            margin: 2rem auto;
+            display: block;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--neon-green);
+        }
+
+        .result-container {
+            background: rgba(0, 0, 0, 0.9);
+            border: 3px solid var(--neon-pink);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 0 40px var(--neon-pink);
+        }
+
+        .result-title {
+            font-size: 2.5rem;
+            color: var(--neon-pink);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .result-description {
+            font-size: 1.3rem;
+            color: var(--neon-yellow);
+            line-height: 1.6;
+        }
+
+        .score {
+            font-size: 3rem;
+            color: var(--neon-green);
+            font-weight: 900;
+            text-shadow: 0 0 20px var(--neon-green);
+            margin: 1rem 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .progress-bar {
+            background: var(--dark-bg);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 25px;
+            height: 30px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+            height: 100%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .answer-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    
+    <div class="container">
+        <h1 class="title neon-glow">QUIZ DE GESTIÓN DEL TIEMPO</h1>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+        
+        <div id="quizContainer" class="quiz-container">
+            <div id="questionsContainer"></div>
+            <button id="submitBtn" class="submit-btn hidden">CALCULAR RESULTADO</button>
+        </div>
+        
+        <div id="resultContainer" class="result-container hidden">
+            <h2 class="result-title">TU RESULTADO</h2>
+            <div class="score" id="scoreDisplay"></div>
+            <div class="result-description" id="resultDescription"></div>
+            <button id="restartBtn" class="submit-btn" style="margin-top: 2rem;">REINICIAR QUIZ</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        class TimeManagementQuiz {
+            constructor() {
+                this.questions = [];
+                this.answers = [];
+                this.results = [];
+                this.currentQuestion = 0;
+                this.userAnswers = {};
+                this.totalScore = 0;
+                
+                this.loadData();
+                this.init();
+            }
+            
+            async loadData() {
+                try {
+                    const [questionsRes, answersRes, resultsRes] = await Promise.all([
+                        fetch('questions.json'),
+                        fetch('answers.json'),
+                        fetch('results.json')
+                    ]);
+                    
+                    this.questions = await questionsRes.json();
+                    this.answers = await answersRes.json();
+                    this.results = await resultsRes.json();
+                    
+                    this.renderQuiz();
+                } catch (error) {
+                    console.error('Error cargando datos:', error);
+                }
+            }
+            
+            init() {
+                document.getElementById('submitBtn').addEventListener('click', () => this.calculateResult());
+                document.getElementById('restartBtn').addEventListener('click', () => this.restartQuiz());
+            }
+            
+            renderQuiz() {
+                const container = document.getElementById('questionsContainer');
+                container.innerHTML = '';
+                
+                this.questions.questions.forEach((question, index) => {
+                    const questionDiv = document.createElement('div');
+                    questionDiv.className = 'question-card';
+                    questionDiv.innerHTML = `
+                        <div class="question-text">${question.id}. ${question.text}</div>
+                        <div class="answer-options">
+                            ${this.answers.answer_options.map(option => `
+                                <button class="answer-btn" 
+                                        data-question="${question.id}" 
+                                        data-value="${option.value}"
+                                        onclick="quiz.selectAnswer(${question.id}, ${option.value})">
+                                    ${option.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    `;
+                    container.appendChild(questionDiv);
+                });
+                
+                this.updateProgress();
+            }
+            
+            selectAnswer(questionId, value) {
+                this.userAnswers[questionId] = value;
+                
+                // Remover selección previa para esta pregunta
+                document.querySelectorAll(`[data-question="${questionId}"]`).forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                
+                // Marcar nueva selección
+                document.querySelector(`[data-question="${questionId}"][data-value="${value}"]`).classList.add('selected');
+                
+                this.updateProgress();
+            }
+            
+            updateProgress() {
+                const answeredQuestions = Object.keys(this.userAnswers).length;
+                const totalQuestions = this.questions.questions.length;
+                const progress = (answeredQuestions / totalQuestions) * 100;
+                
+                document.getElementById('progressBar').style.width = `${progress}%`;
+                
+                if (answeredQuestions === totalQuestions) {
+                    document.getElementById('submitBtn').classList.remove('hidden');
+                }
+            }
+            
+            calculateResult() {
+                this.totalScore = Object.values(this.userAnswers).reduce((sum, score) => sum + score, 0);
+                
+                const result = this.results.result_categories.find(category => 
+                    this.totalScore >= category.limite_inferior && 
+                    this.totalScore <= category.limite_superior
+                );
+                
+                document.getElementById('quizContainer').classList.add('hidden');
+                document.getElementById('resultContainer').classList.remove('hidden');
+                
+                document.getElementById('scoreDisplay').textContent = `${this.totalScore} PUNTOS`;
+                document.getElementById('resultDescription').innerHTML = `
+                    <h3 style="color: var(--neon-pink); margin-bottom: 1rem;">${result.category}</h3>
+                    <p>${result.description}</p>
+                `;
+            }
+            
+            restartQuiz() {
+                this.userAnswers = {};
+                this.totalScore = 0;
+                document.getElementById('resultContainer').classList.add('hidden');
+                document.getElementById('quizContainer').classList.remove('hidden');
+                document.getElementById('submitBtn').classList.add('hidden');
+                document.getElementById('progressBar').style.width = '0%';
+                this.renderQuiz();
+            }
+        }
+        
+        const quiz = new TimeManagementQuiz();
+    </script>
+</body>
+</html>

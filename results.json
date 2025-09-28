@@ -1,0 +1,36 @@
+{
+  "result_categories": [
+    {
+      "range": "0-10",
+      "points": "0 – 10 puntos",
+      "limite_inferior": 0,
+      "limite_superior": 10,
+      "category": "Buen manejo del tiempo",
+      "description": "Tienes hábitos sólidos de organización. Sigue reforzando lo que ya haces bien."
+    },
+    {
+      "range": "11-17",
+      "points": "11 – 17 puntos",
+      "limite_inferior": 11,
+      "limite_superior": 17,
+      "category": "Manejo aceptable con áreas de mejora",
+      "description": "Tus ladrones de tiempo aparecen en ciertas ocasiones. Identifica 1–2 hábitos clave para ajustar."
+    },
+    {
+      "range": "18-23",
+      "points": "18 – 23 puntos",
+      "limite_inferior": 18,
+      "limite_superior": 23,
+      "category": "Ladrones de tiempo frecuentes",
+      "description": "Tu productividad se ve afectada de manera constante. Es momento de aplicar estrategias prácticas de priorización, concentración y límites."
+    },
+    {
+      "range": "24-30",
+      "points": "24 – 30 puntos",
+      "limite_inferior": 24,
+      "limite_superior": 30,
+      "category": "Alto impacto de ladrones de tiempo",
+      "description": "Los factores internos y externos están interfiriendo con tu gestión. Requieres cambios urgentes en hábitos, autocontrol y planificación diaria."
+    }
+  ]
+}
